@@ -1,0 +1,150 @@
+<div class="row">
+    <div class="span12" id="stage-parent">
+        <div id="container"></div>
+        <div class="outer_wrapper">
+            <div class="top_bar_wrapper">
+                <div class="logo_wrapper"></div>
+                <div class="quick_nav_item" id="quick_nav1" ng-click="quick_nav1()">
+                    <a class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-lg-new" style="margin-top:3px;margin-left:7px">
+                        <i class="fa fa-cog fa-lg"></i> </a>
+                </div>
+                <div class="quick_nav_item" id="quick_nav2">
+                    <a class="btn btn-default" ng-click="quick_nav2()" style="margin-top:3px;margin-left:7px">
+                        <i class="fa fa-video-camera fa-lg"></i> </a>
+                    <div class="span10 aa" ng-show="seleted=='#quick_nav2'" style="float:right">
+
+                        <button type="button" class="btn btn-default" ng-click="preview()">
+                            <i class="fa fa-play fa-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-default" ng-click="addStep()" ng-disabled="currentStep < totalSteps">
+                            <i class="fa fa-plus-square-o fa-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-default" ng-click="previewsStep()" ng-disabled="currentStep == 0">
+                            <i class="fa fa-step-backward fa-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-success span1">
+                            {{currentStep}}/{{totalSteps}}
+                        </button>
+                        <button type="button" class="btn btn-default" ng-click="nextStep()" ng-disabled="currentStep == totalSteps">
+                            <i class="fa fa-step-forward fa-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="quick_nav_item" id="quick_nav3">
+
+                    <a class="btn btn-default" ng-click="quick_nav3()" style="margin-top:3px;margin-left:7px">
+                        <i class="fa fa-file-o fa-lg"></i> </a>
+                    <div class="span10 aa" ng-show="seleted=='#quick_nav3'" style="float:right">
+                          <a class="btn btn-default" ng-if="fileUrl!=''" ng-href="{{ fileUrl }}" download="file.txt" style="padding-left:10px"> <i class="fa fa-play fa-lg"></i></a>
+
+                             <div style="float:right">
+                       <input type="file" ng-file-select="onFileSelect($files)"  style="padding-left:10px"></input>
+                     </div>
+                        <button type="button" class="btn btn-default" ng-click="open()"  style="padding-left:10px">
+                            <i class="fa fa-folder-open-o fa-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-primary" style="float:right" ng-click="save()" style="padding-left:10px">
+                            <i class="fa fa-floppy-o fa-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="quick_nav_item" id="quick_nav4" ng-click="quick_nav4()"></div>
+                <div class="quick_nav_item" id="quick_nav5" ng-click="quick_nav5()"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade bs-example-modal-lg-new" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg">
+
+        <!-- Modal Content: begins -->
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="gridSystemModalLabel">Ajustes</h4>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="body-message">
+                    <!--<h4></h4>
+          <p></p>-->
+                    <div data-ng-form="requestForm" class="ngdialog-table ng-pristine ng-valid ng-valid-required form-horizontal">
+                        <label for="num_jugadores" class="control-label">jugadores</label>
+                        <div class="control-group">
+                            <div class="controls" style="padding-left:10px">
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label">Numero de Jugadores</label>
+                                    <input type="number" name="num_jugadores" min="2" max="5" ng-model="settings.num_jugadores" style="padding-left:10px"></input>
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px">Tamaño de Jugadores</label>
+                                    <input type="number" name="radio_jugadores" min="10" max="30" ng-model="settings.jugadores.radio" style="padding-left:10px"></input>
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px">color de fondo</label>
+                                    <input colorpicker="hex" type="text" ng-model="settings.jugadores.colorfondo" />
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px">color de borde</label>
+                                    <input colorpicker="hex" type="text" ng-model="settings.jugadores.colorborde" />
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <label for="num_jugadores" class="control-label">Rivales</label>
+                        <div class="control-group">
+                            <div class="controls" style="padding-left:10px">
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label">Numero de Jugadores</label>
+                                    <input type="number" min="0" max="5" name="num_rivales" ng-model="settings.num_rivales" style="padding-left:10px"></input>
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px">Tamaño de Jugadores</label>
+                                    <input type="number" name="radio_rivales" min="10" max="30" ng-model="settings.rivales.radio" style="padding-left:10px"></input>
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px">color de fondo</label>
+                                    <input colorpicker="hex" type="text" ng-model="settings.rivales.colorfondo" />
+                                </div>
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label" style="padding-left:20px"> color de borde</label>
+                                    <input colorpicker="hex" type="text" ng-model="settings.rivales.colorborde" />
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <label for="num_jugadores" class="control-label">Pelotas</label>
+                        <div class="control-group">
+                            <div class="controls" style="padding-left:10px">
+                                <div class="span3" style="float:left">
+                                    <label for="num_jugadores" class="control-label">Numero de Pelotas</label>
+                                    <input type="number" ng-model="settings.num_bolas" min="0" max="5" name="num_bolas" style="padding-left:10px"></input>
+                                    <input ng-model="settings.num_bolas" min="5" max="15" placeholder="Tool size" title="Change the size of the tool" max="30" min="5" data-intro="This changes your brush, line and text size." type="range">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" data-dismiss="modal" ng-click="savesettings()">Apply</button>
+            </div>
+
+        </div>
+        <!-- Modal Content: ends -->
+
+    </div>
+
+</div>

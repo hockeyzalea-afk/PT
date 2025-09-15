@@ -1,0 +1,25 @@
+	
+    <div class='blog-posts'>
+    <div ng-repeat="post in posts" class='post featured'>
+      <a href='#/posts/{{post.id}}'>
+        <div class='image' style='background-image: url({{post.image}})'>
+          <div class='time'>
+            <div class='date'>{{post.date}}</div>
+            <div class='month'>{{post.month}}</div>
+          </div>
+        </div>
+        <div class='content'>
+          <h1>{{post.subject}}</h1>
+          <p>{{post.text}}</p>
+          <div class='meta'>
+            <div class='icon-comment'>{{post.comments}} Comments</div>
+            <ul class='tags'>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    </div>
